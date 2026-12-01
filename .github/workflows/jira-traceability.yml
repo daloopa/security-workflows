@@ -26,7 +26,10 @@ jobs:
     # This repo only hosts the workflow; it has no Jira credentials, so here the
     # check would always be inconclusive. It runs in the repos the org ruleset gates.
     if: github.repository != 'daloopa/security-workflows'
-    runs-on: ubuntu-latest
+    # EI-2628: the credential-less ARC tier runner-ci wherever the org variable RUNNER_CI is
+    # visible to the calling repository (private and internal ones); GitHub-hosted elsewhere,
+    # including every public repository, which cannot use the runner group.
+    runs-on: ${{ vars.RUNNER_CI || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - name: Check the PR derives from a Jira item
